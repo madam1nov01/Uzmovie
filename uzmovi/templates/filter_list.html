@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="w-full min-h-[800px] bg-[#070B11] text-white">
+    <div class="max-w-[1400px] mx-auto px-[12px] lg:px-[48px] py-[24px]">
+
+        <!-- Yo'l (breadcrumb) -->
+        <div class="text-[11px] text-[#b9c3cf] mb-[18px] flex items-center gap-[8px]">
+            <a href="/home" class="font-bold hover:text-white">Bosh sahifa</a>
+            <span class="text-[#5b6675]">›</span>
+            <span>{{ sarlavha }}</span>
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-[24px] items-start">
+
+            <!-- ============ ASOSIY QISM ============ -->
+            <div class="w-full lg:flex-1 min-w-0">
+
+                <!-- Sarlavha + saralash -->
+                <div
+                    class="flex flex-col md:flex-row md:items-center md:justify-between gap-[14px] rounded-[20px] border border-[#1c2430] bg-[#0b121b] px-[20px] py-[16px] border-l-[3px] border-l-[#84bf43]">
+                    <h1 class="text-[26px] md:text-[30px] font-extrabold text-white">{{ sarlavha }}</h1>
+
+                    <div class="flex items-center flex-wrap gap-[8px] text-[11px] font-bold">
+                        <span class="text-[#8b96a5] uppercase tracking-wide mr-[4px]">
+                            <i class="fa-solid fa-sliders"></i> Saralash
+                        </span>
+
+                        <a href="?sort=sana"
+                            class="px-[12px] h-[32px] flex items-center gap-[6px] rounded-[8px] border {% if sort == 'sana' %}border-[#84bf43] bg-[#1b2a22] text-white{% else %}border-[#2a3442] bg-[#0d131b] text-[#b9c3cf] hover:bg-[#34403d]{% endif %}">
+                            <i class="fa-regular fa-clock"></i> Sana
+                        </a>
+
+                        <a href="?sort=alfavit"
+                            class="px-[12px] h-[32px] flex items-center gap-[6px] rounded-[8px] border {% if sort == 'alfavit' %}border-[#84bf43] bg-[#1b2a22] text-white{% else %}border-[#2a3442] bg-[#0d131b] text-[#b9c3cf] hover:bg-[#34403d]{% endif %}">
+                            <i class="fa-solid fa-arrow-down-a-z"></i> Alfavit
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kinolar -->
+                {% if movies %}
+                <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-[16px] lg:gap-[22px] mt-[28px]">
+                    {% for kino in movies %}
+                    <a href="{% url 'detail_view' kino.id %}"
+                        class="group block rounded-[18px] overflow-hidden bg-[#0b121b] border border-[#1c2430] hover:border-[#84bf43]/60 hover:-translate-y-[4px] transition duration-200">
+                        <div class="aspect-[2/3] w-full overflow-hidden bg-[#0A1019]">
+                            <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                src="{{ kino.kino_rasmi.url }}" alt="{{ kino.kino_nomi }}">
+                        </div>
+                        <div class="h-[64px] px-[12px] flex items-center justify-center border-t border-[#1c2430]">
+                            <h3 class="text-white text-[13px] font-bold text-center leading-snug line-clamp-2">
+                                {{ kino.kino_nomi }}
+                            </h3>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div
+                    class="mt-[28px] rounded-[18px] border border-[#1c2430] bg-[#0b121b] p-[40px] text-center text-[#8b96a5]">
+                    Bu bo'yicha hozircha kino yo'q.
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- ============ O'NG PANEL ============ -->
+            <aside class="w-full lg:w-[300px] shrink-0 flex flex-col gap-[16px]">
+
+                <!-- Ijtimoiy tarmoqlar -->
+                <div class="grid grid-cols-2 gap-[10px] rounded-[20px] border border-[#1c2430] bg-[#0b121b] p-[14px]">
+                    <a href="#" target="_blank" rel="noopener"
+                        class="h-[44px] flex items-center justify-center rounded-[12px] border border-[#1c2430] bg-[#0d131b] text-[#229ED9] hover:bg-[#34403d]"><i
+                            class="fa-brands fa-telegram text-[18px]"></i></a>
+                    <a href="#" target="_blank" rel="noopener"
+                        class="h-[44px] flex items-center justify-center rounded-[12px] border border-[#1c2430] bg-[#0d131b] text-[#8b96a5] hover:bg-[#34403d]"><i
+                            class="fa-brands fa-youtube text-[18px]"></i></a>
+                    <a href="#" target="_blank" rel="noopener"
+                        class="h-[44px] flex items-center justify-center rounded-[12px] border border-[#1c2430] bg-[#0d131b] text-white hover:bg-[#34403d]"><i
+                            class="fa-brands fa-tiktok text-[18px]"></i></a>
+                    <a href="#" target="_blank" rel="noopener"
+                        class="h-[44px] flex items-center justify-center rounded-[12px] border border-[#1c2430] bg-[#0d131b] text-[#8b96a5] hover:bg-[#34403d]"><i
+                            class="fa-brands fa-instagram text-[18px]"></i></a>
+                </div>
+
+                <!-- Tasodifiy filmlar -->
+                <div class="rounded-[20px] border border-[#1c2430] bg-[#0b121b] p-[16px]">
+                    <h2
+                        class="text-white text-[14px] font-bold border-l-[3px] border-[#84bf43] pl-[10px] pb-[10px] mb-[14px]">
+                        Tasodifiy filmlar
+                    </h2>
+
+                    <div class="flex flex-col gap-[14px]">
+                        {% for kino in tasodifiy %}
+                        <a href="{% url 'detail_view' kino.id %}"
+                            class="group block rounded-[14px] overflow-hidden border border-[#1c2430] bg-[#0A1019]">
+                            <div class="aspect-[2/3] w-full overflow-hidden">
+                                <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                    src="{{ kino.kino_rasmi.url }}" alt="{{ kino.kino_nomi }}">
+                            </div>
+                            <div class="px-[12px] py-[10px] text-[12px] font-bold text-center text-white line-clamp-2">
+                                {{ kino.kino_nomi }}
+                            </div>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

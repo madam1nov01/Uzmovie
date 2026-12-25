@@ -1,0 +1,440 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Dashboard — UZMOVI{% endblock %}
+
+{% block extra_css %}
+<style>
+    .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(180px, 1fr));
+        gap: 16px;
+        margin-bottom: 18px;
+    }
+
+    .kpi-card {
+        background: var(--bg-panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 104px;
+    }
+
+    .kpi-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: var(--text-muted);
+        font-size: 13px;
+    }
+
+    .kpi-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+    }
+
+    .kpi-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-top: 14px;
+    }
+
+    .kpi-val {
+        font-size: 24px;
+        font-weight: 800;
+    }
+
+    .kpi-link {
+        font-size: 12px;
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .models-strip {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .model-chip {
+        background: var(--bg-panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 11px 13px;
+        text-decoration: none;
+        color: var(--text-main);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+        transition: 0.18s ease;
+    }
+
+    .model-chip:hover {
+        border-color: var(--accent);
+        background: var(--bg-hover);
+    }
+
+    .model-chip strong {
+        color: var(--accent);
+        font-size: 14px;
+    }
+
+    .panel {
+        background: var(--bg-panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 18px;
+        margin-bottom: 18px;
+        min-width: 0;
+    }
+
+    .panel-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+    }
+
+    .panel-title {
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .poster-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(160px, 1fr));
+        gap: 16px;
+    }
+
+    .poster-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .poster-img-wrap {
+        aspect-ratio: 16 / 10;
+        background: #121216;
+        overflow: hidden;
+    }
+
+    .poster-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .poster-body {
+        padding: 11px 12px;
+    }
+
+    .poster-title {
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 4px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .poster-sub {
+        font-size: 12px;
+        color: var(--text-muted);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .charts-row {
+        display: grid;
+        grid-template-columns: 1.35fr 1fr;
+        gap: 18px;
+        margin-bottom: 18px;
+    }
+
+    .chart-box {
+        position: relative;
+        height: 270px;
+        width: 100%;
+    }
+
+    .table-wrap {
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13.5px;
+    }
+
+    th {
+        background: var(--bg-card);
+        color: var(--text-muted);
+        font-size: 12px;
+        text-transform: uppercase;
+        padding: 11px 12px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+    }
+
+    td {
+        padding: 11px 12px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: middle;
+    }
+
+    .mini-thumb {
+        width: 36px;
+        height: 48px;
+        object-fit: cover;
+        border-radius: 6px;
+        vertical-align: middle;
+        margin-right: 10px;
+    }
+
+    .tag-red {
+        background: var(--accent-soft);
+        color: #ff4d56;
+        padding: 3px 8px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    @media (max-width: 1100px) {
+        .kpi-grid,
+        .poster-grid {
+            grid-template-columns: repeat(2, minmax(150px, 1fr));
+        }
+        .charts-row {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 560px) {
+        .kpi-grid,
+        .poster-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="kpi-grid" id="statsGrid">
+    <div class="kpi-card">
+        <div class="kpi-top"><span>Movies (Kinolar)</span><span class="kpi-dot"></span></div>
+        <div class="kpi-bottom">
+            <span class="kpi-val">{{ movies_count|default:0 }}</span>
+            <a href="/dashboard/manage/movies/" class="kpi-link">Ko‘rish →</a>
+        </div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-top"><span>Multfilmlar</span><span class="kpi-dot"></span></div>
+        <div class="kpi-bottom">
+            <span class="kpi-val">{{ multfilmlar_count|default:0 }}</span>
+            <a href="/dashboard/manage/multfilmlar/" class="kpi-link">Ko‘rish →</a>
+        </div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-top"><span>Story</span><span class="kpi-dot"></span></div>
+        <div class="kpi-bottom">
+            <span class="kpi-val">{{ story_count|default:0 }}</span>
+            <a href="/dashboard/manage/story/" class="kpi-link">Ko‘rish →</a>
+        </div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-top"><span>Main Banner</span><span class="kpi-dot"></span></div>
+        <div class="kpi-bottom">
+            <span class="kpi-val">{{ banner_count|default:0 }}</span>
+            <a href="/dashboard/manage/main_banner/" class="kpi-link">Ko‘rish →</a>
+        </div>
+    </div>
+</div>
+
+<div class="models-strip" id="modelsStrip">
+    <a href="/dashboard/manage/janri/" class="model-chip"><span>Janri</span><strong>{{ janri_count|default:0 }}</strong></a>
+    <a href="/dashboard/manage/categoriya/" class="model-chip"><span>Categoriya</span><strong>{{ categoriya_count|default:0 }}</strong></a>
+    <a href="/dashboard/manage/yili/" class="model-chip"><span>Yili</span><strong>{{ yili_count|default:0 }}</strong></a>
+    <a href="/dashboard/manage/mamlakati/" class="model-chip"><span>Mamlakati</span><strong>{{ mamlakati_count|default:0 }}</strong></a>
+    <a href="/dashboard/manage/rejisyor/" class="model-chip"><span>Rejisyor</span><strong>{{ rejisyor_count|default:0 }}</strong></a>
+    <a href="/dashboard/manage/aktyor/" class="model-chip"><span>Aktyor</span><strong>{{ aktyor_count|default:0 }}</strong></a>
+    <a href="/dashboard/manage/davomiyligi/" class="model-chip"><span>Davomiyligi</span><strong>{{ davomiyligi_count|default:0 }}</strong></a>
+    <a href="/dashboard/manage/yosh_chegarasi/" class="model-chip"><span>Yosh chegarasi</span><strong>{{ yosh_chegarasi_count|default:0 }}</strong></a>
+    <a href="/dashboard/manage/reklama/" class="model-chip"><span>Reklama</span><strong>{{ reklama_count|default:0 }}</strong></a>
+    <a href="/dashboard/manage/ads/" class="model-chip"><span>Ads</span><strong>{{ reklama_count|default:0 }}</strong></a>
+    <a href="/dashboard/manage/yangiliklar/" class="model-chip"><span>Yangiliklar</span><strong>{{ yangiliklar_count|default:0 }}</strong></a>
+</div>
+
+<section class="panel">
+    <div class="panel-header">
+        <h2 class="panel-title">So‘nggi kinolar</h2>
+        <div style="display:flex; gap:8px;">
+            <a href="/dashboard/manage/movies/" class="btn">Barchasi</a>
+            <a href="/dashboard/movies/add/" class="btn btn-primary">+ Kino qo‘shish</a>
+        </div>
+    </div>
+
+    <div class="poster-grid">
+        {% for kino in recent_movies|slice:":4" %}
+        <div class="poster-card">
+            <div class="poster-img-wrap">
+                {% if kino.kino_rasmi %}
+                    <img src="{{ kino.kino_rasmi.url }}" alt="{{ kino.kino_nomi }}">
+                {% endif %}
+            </div>
+            <div class="poster-body">
+                <div class="poster-title">{{ kino.kino_nomi }}</div>
+                <div class="poster-sub">
+                    <span>{{ kino.janri|default:"Kino" }}</span>
+                    <a href="/dashboard/movies/{{ kino.pk }}/edit/" class="kpi-link">Tahrir</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p style="color:var(--text-muted); font-size:13.5px;">Hozircha kinolar qo‘shilmagan.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="charts-row">
+    <div class="panel">
+        <div class="panel-header">
+            <h2 class="panel-title">Bo‘limlar statistikasi</h2>
+        </div>
+        <div class="chart-box">
+            <canvas id="barChart"></canvas>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h2 class="panel-title">Kontent taqsimoti</h2>
+        </div>
+        <div class="chart-box">
+            <canvas id="donutChart"></canvas>
+        </div>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-header">
+        <h2 class="panel-title">Oxirgi qo‘shilgan kontentlar</h2>
+        <a href="/dashboard/manage/movies/" class="kpi-link">To‘liq ro‘yxat →</a>
+    </div>
+
+    <div class="table-wrap">
+        <table id="moviesTable">
+            <thead>
+                <tr>
+                    <th>Kino</th>
+                    <th>Janri</th>
+                    <th>Yili</th>
+                    <th>Mamlakati</th>
+                    <th>Amal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for kino in recent_movies %}
+                <tr>
+                    <td>
+                        {% if kino.kino_rasmi %}
+                            <img src="{{ kino.kino_rasmi.url }}" alt="{{ kino.kino_nomi }}" class="mini-thumb">
+                        {% endif %}
+                        <strong>{{ kino.kino_nomi }}</strong>
+                    </td>
+                    <td><span class="tag-red">{{ kino.janri }}</span></td>
+                    <td>{{ kino.yil }}</td>
+                    <td>{{ kino.mamlakat }}</td>
+                    <td><a href="/dashboard/movies/{{ kino.pk }}/edit/" class="kpi-link">Tahrirlash</a></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" style="color:var(--text-muted);">Ma'lumot topilmadi.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+    const mCount = Number("{{ movies_count|default:0 }}");
+    const mfCount = Number("{{ multfilmlar_count|default:0 }}");
+    const sCount = Number("{{ story_count|default:0 }}");
+    const bCount = Number("{{ banner_count|default:0 }}");
+    const rCount = Number("{{ reklama_count|default:0 }}");
+    const yCount = Number("{{ yangiliklar_count|default:0 }}");
+
+    new Chart(document.getElementById("barChart"), {
+        type: "bar",
+        data: {
+            labels: ["Movies", "Multfilmlar", "Story", "Banner", "Reklama", "Yangilik"],
+            datasets: [{
+                label: "Soni",
+                data: [mCount, mfCount, sCount, bCount, rCount, yCount],
+                backgroundColor: "#e50914",
+                borderRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                x: { ticks: { color: "#9e9ea8" }, grid: { display: false } },
+                y: { ticks: { color: "#9e9ea8" }, grid: { color: "rgba(255,255,255,0.06)" } }
+            },
+            plugins: { legend: { display: false } }
+        }
+    });
+
+    new Chart(document.getElementById("donutChart"), {
+        type: "doughnut",
+        data: {
+            labels: ["Kinolar", "Multfilmlar", "Story", "Banner"],
+            datasets: [{
+                data: [mCount, mfCount, sCount, bCount],
+                backgroundColor: ["#e50914", "#f97316", "#eab308", "#3b82f6"],
+                borderColor: "#15151a",
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: "#9e9ea8" } } }
+        }
+    });
+
+    const searchEl = document.getElementById("globalFilterInput");
+    if (searchEl) {
+        searchEl.addEventListener("input", () => {
+            const q = searchEl.value.trim().toLowerCase();
+            document.querySelectorAll("#statsGrid .kpi-card, #modelsStrip .model-chip").forEach((el) => {
+                el.style.display = !q || el.innerText.toLowerCase().includes(q) ? "" : "none";
+            });
+            document.querySelectorAll("#moviesTable tbody tr").forEach((row) => {
+                if (!row.querySelector("td")) return;
+                row.style.display = !q || row.innerText.toLowerCase().includes(q) ? "" : "none";
+            });
+        });
+    }
+</script>
+{% endblock %}

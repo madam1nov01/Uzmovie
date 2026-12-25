@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="w-full min-h-screen bg-[#070B11] text-slate-200 px-4 py-8 pb-16">
+    <div class="max-w-[1180px] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-8">
+
+        <article class="min-w-0">
+            <a href="{% url 'index' %}" class="inline-flex items-center gap-2 mb-6 text-[13px] font-bold text-lime-400 hover:text-lime-300">
+                <i class="fa-solid fa-arrow-left"></i> Bosh sahifa
+            </a>
+
+            <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight text-white mb-6">
+                {{ yangilik.yangilik_tavsifi }}
+            </h1>
+
+            <div class="rounded-2xl overflow-hidden border border-[#1c2a3a] mb-6">
+                <img src="{{ yangilik.yangilik_rasmi.url }}" alt="{{ yangilik.yangilik_tavsifi }}"
+                    class="w-full object-cover">
+            </div>
+
+            {% if yangilik.batafsil %}
+            <p class="text-[15px] leading-relaxed text-[#b9c3cf]">{{ yangilik.batafsil|linebreaksbr }}</p>
+            {% endif %}
+        </article>
+
+        <aside class="min-w-0">
+            <h2 class="mb-4 text-white text-[18px] font-bold border-l-[3px] border-[#6aa84f] pl-3">Boshqa yangiliklar</h2>
+            <div class="flex flex-col gap-3 rounded-[22px] border border-white/10 bg-[#0E1520] p-4">
+                {% for y in boshqalar %}
+                <a href="{% url 'yangilik_detail' y.id %}"
+                    class="flex items-center gap-3 rounded-[12px] border border-white/5 bg-[#0A1019] p-2 hover:border-[#84bf43]/30 transition">
+                    <img src="{{ y.yangilik_rasmi.url }}" alt=""
+                        class="h-[56px] w-[56px] shrink-0 rounded-[8px] object-cover">
+                    <h3 class="text-[12px] font-bold leading-snug text-white line-clamp-3">{{ y.yangilik_tavsifi }}</h3>
+                </a>
+                {% endfor %}
+            </div>
+        </aside>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirish — UZMOVI Admin</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, sans-serif; }
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0b0b0d;
+            color: #f5f5f7;
+            padding: 20px;
+        }
+        .card {
+            width: 100%;
+            max-width: 400px;
+            background: #15151a;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 28px 24px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+        }
+        .title { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+        .sub { font-size: 13px; color: #9e9ea8; margin-bottom: 20px; }
+        .field { margin-bottom: 14px; }
+        .field label { display: block; font-size: 12.5px; color: #b8b8c2; margin-bottom: 6px; }
+        .field input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: #1c1c22;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+        }
+        .field input:focus { border-color: #e50914; }
+        .error-box {
+            background: rgba(229, 9, 20, 0.16);
+            border: 1px solid rgba(229, 9, 20, 0.45);
+            color: #ff6b72;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 14px;
+            line-height: 1.45;
+        }
+        .btn {
+            width: 100%;
+            padding: 11px;
+            border: none;
+            border-radius: 8px;
+            background: #e50914;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn:hover { background: #ff1b27; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .links {
+            margin-top: 16px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 12.5px;
+        }
+        .links a { color: #9e9ea8; text-decoration: none; }
+        .links a:hover { color: #fff; }
+    </style>
+</head>
+<body>
+    <form method="post" class="card">
+        {% csrf_token %}
+        <h1 class="title">UZMOVI Admin</h1>
+        <p class="sub">Boshqaruv paneliga kirish uchun login va parolni kiriting</p>
+
+        {% if error %}
+        <div class="error-box">{{ error }}</div>
+        {% endif %}
+
+        <div class="field">
+            <label for="id_username">Login (Username)</label>
+            <input type="text" id="id_username" name="username" required autofocus {% if blocked %}disabled{% endif %}>
+        </div>
+
+        <div class="field">
+            <label for="id_password">Parol</label>
+            <input type="password" id="id_password" name="password" required {% if blocked %}disabled{% endif %}>
+        </div>
+
+        <button type="submit" class="btn" {% if blocked %}disabled{% endif %}>Kirish</button>
+
+        <div class="links">
+            <a href="{% url 'admin_forgot_password' %}">Parolni unutdingizmi?</a>
+            <a href="{% url 'home' %}">Saytga qaytish</a>
+        </div>
+    </form>
+</body>
+</html>

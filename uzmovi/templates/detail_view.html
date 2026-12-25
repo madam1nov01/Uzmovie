@@ -1,0 +1,195 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="w-full min-h-screen bg-[#070B11] text-slate-200 px-4 py-8 pb-16">
+    <div class="max-w-[1180px] mx-auto">
+
+        <div class="flex items-start justify-between gap-4 mb-6">
+            <div class="min-w-0">
+                <div class="text-sm text-[#8A8C9A] mb-3">
+                    <a href="{% url 'home' %}" class="hover:text-lime-400">Bosh sahifa</a>
+                    <i class="fa-solid fa-angle-right mx-2"></i>
+                    Kinolar · <span class="text-lime-400">{{ movies.views_count }} ko'rish</span>
+                </div>
+                <h1 class="text-2xl sm:text-3xl lg:text-[34px] font-extrabold uppercase leading-tight border-l-4 border-lime-400 pl-4 text-white">
+                    {{ movies.kino_nomi }}
+                </h1>
+            </div>
+            <button type="button" aria-label="Saqlash"
+                class="shrink-0 w-10 h-10 grid place-items-center rounded-full bg-[#0c1520] border border-[#1c2a3a] text-lime-400 hover:bg-lime-400 hover:text-[#0a121b] transition">
+                <i class="fa-regular fa-bookmark"></i>
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-[420px_1fr] gap-6 md:gap-8 p-5 sm:p-8 rounded-[28px] border border-[#1c2a3a] bg-gradient-to-br from-[#0f1a26] to-[#0a121b]">
+
+            <div class="self-start w-full max-w-[354px] mx-auto">
+                <div class="relative rounded-2xl overflow-hidden border border-[#243447] shadow-2xl shadow-black/50">
+                    {% if movies.kino_rasmi %}
+                    <img src="{{ movies.kino_rasmi.url }}" alt="{{ movies.kino_nomi }}"
+                        class="block w-full aspect-[2/3] object-cover object-top">
+                    {% endif %}
+
+                    <div class="absolute inset-x-0 bottom-0 flex justify-center gap-2 px-2 pb-3 pt-10 bg-gradient-to-t from-black/80 to-transparent">
+                        {% if movies.imdb_reyting %}
+                        <div class="min-w-[64px] rounded-lg border border-yellow-500/50 bg-black/70 px-2 py-1 text-center">
+                            <div class="text-[10px] font-extrabold uppercase text-yellow-400">IMDB <span class="text-[13px] text-white">{{ movies.imdb_reyting }}</span></div>
+                            <div class="text-[9px] text-slate-400">{{ movies.imdb_ovoz }} ovoz</div>
+                        </div>
+                        {% endif %}
+                        {% if movies.kinopoisk_reyting %}
+                        <div class="min-w-[64px] rounded-lg border border-orange-500/50 bg-black/70 px-2 py-1 text-center">
+                            <div class="text-[10px] font-extrabold uppercase text-orange-400">KP <span class="text-[13px] text-white">{{ movies.kinopoisk_reyting }}</span></div>
+                            <div class="text-[9px] text-slate-400">{{ movies.kinopoisk_ovoz }} ovoz</div>
+                        </div>
+                        {% endif %}
+                        {% if movies.uzmovi_reyting %}
+                        <div class="min-w-[64px] rounded-lg border border-lime-500/50 bg-black/70 px-2 py-1 text-center">
+                            <div class="text-[10px] font-extrabold uppercase text-lime-400">{{ site_settings.site_name|default:"UZMOVI" }} <span class="text-[13px] text-white">{{ movies.uzmovi_reyting }}</span></div>
+                            <div class="text-[9px] text-slate-400">{{ movies.uzmovi_ovoz }} ovoz</div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-3 min-w-0">
+
+                <div class="bg-[#0c1520] border border-[#1c2a3a] rounded-xl px-4 py-3">
+                    <div class="text-[9px] font-extrabold tracking-widest uppercase text-lime-400 mb-1.5">Nomi</div>
+                    <div class="text-[13px] font-semibold text-white leading-relaxed">{{ movies.kino_nomi }}</div>
+                </div>
+
+                <div class="bg-[#0c1520] border border-[#1c2a3a] rounded-xl px-4 py-3">
+                    <div class="text-[9px] font-extrabold tracking-widest uppercase text-lime-400 mb-1.5">Janr</div>
+                    <div class="text-[13px] font-semibold text-white leading-relaxed">{{ movies.janri }}</div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="bg-[#0c1520] border border-[#1c2a3a] rounded-xl px-4 py-3">
+                        <div class="text-[9px] font-extrabold tracking-widest uppercase text-lime-400 mb-1.5">Davlati</div>
+                        <div class="text-[13px] font-semibold text-white">{{ movies.mamlakat }}</div>
+                    </div>
+                    <div class="bg-[#0c1520] border border-[#1c2a3a] rounded-xl px-4 py-3">
+                        <div class="text-[9px] font-extrabold tracking-widest uppercase text-lime-400 mb-1.5">Yili</div>
+                        <div class="text-[13px] font-semibold text-white">{{ movies.yil }}</div>
+                    </div>
+                    <div class="bg-[#0c1520] border border-[#1c2a3a] rounded-xl px-4 py-3">
+                        <div class="text-[9px] font-extrabold tracking-widest uppercase text-lime-400 mb-1.5">Davomiyligi</div>
+                        <div class="text-[13px] font-semibold text-white">{{ movies.davomiyligi|default:"—" }}</div>
+                    </div>
+                    <div class="bg-[#0c1520] border border-[#1c2a3a] rounded-xl px-4 py-3">
+                        <div class="text-[9px] font-extrabold tracking-widest uppercase text-lime-400 mb-2">Yosh chegarasi</div>
+                        <span class="inline-grid place-items-center h-[26px] min-w-[26px] px-2 rounded-full bg-sky-700 text-white text-[11px] font-black">
+                            {{ movies.yosh_chegarasi|default:"—" }}
+                        </span>
+                    </div>
+
+                    <div class="sm:col-span-2 bg-[#0c1520] border border-[#1c2a3a] rounded-xl px-4 py-3">
+                        <div class="text-[9px] font-extrabold tracking-widest uppercase text-lime-400 mb-3">Film ijodkorlari</div>
+
+                        <div class="flex items-start gap-x-10 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+
+                            <div class="shrink-0">
+                                <div class="text-[9px] font-extrabold uppercase text-slate-400 mb-2">Rejissyorlar</div>
+                                <div class="flex gap-2">
+                                    {% for p in movies.rejisyorlar.all %}
+                                    {% if p.rejisyor_rasmi %}
+                                    <img src="{{ p.rejisyor_rasmi.url }}" alt="{{ p.rejisyor_nomi }}"
+                                        class="w-[46px] h-[46px] shrink-0 rounded-full object-cover border border-[#243447]">
+                                    {% endif %}
+                                    {% empty %}
+                                    <span class="text-xs text-slate-500">—</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+
+                            <div class="shrink-0">
+                                <div class="text-[9px] font-extrabold uppercase text-slate-400 mb-2">Aktyorlar</div>
+                                <div class="flex gap-2">
+                                    {% for p in movies.aktyorlar.all %}
+                                    {% if p.aktyor_rasmi %}
+                                    <img src="{{ p.aktyor_rasmi.url }}" alt="{{ p.aktyor_nomi }}"
+                                        class="w-[46px] h-[46px] shrink-0 rounded-full object-cover border border-[#243447]">
+                                    {% endif %}
+                                    {% empty %}
+                                    <span class="text-xs text-slate-500">—</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="sm:col-span-2 grid grid-cols-5 sm:grid-cols-10 gap-2 bg-[#0c1520] border border-[#1c2a3a] rounded-xl p-2">
+                        {% for i in "1234567890" %}
+                        <button type="button"
+                            class="h-[44px] rounded-lg bg-[#070B11] border border-[#1c2a3a] text-slate-400 hover:border-lime-400 hover:text-lime-400 transition flex flex-col items-center justify-center gap-0.5">
+                            <i class="fa-solid fa-star text-[12px]"></i>
+                            <span class="text-[10px] font-bold">{{ forloop.counter }}</span>
+                        </button>
+                        {% endfor %}
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-6 w-full rounded-[20px] border border-[#293A2A] bg-[#192325] p-[19px]">
+            <h2 class="text-[#7E8A9A] mb-2">Qisqacha</h2>
+            <p class="text-[12px] leading-relaxed text-[#98A2AD]">
+                {{ movies.kino_haqida_qisqacha|default:"Tavsif kiritilmagan." }}
+            </p>
+        </div>
+
+        <div class="mt-6 w-full min-h-[115px] rounded-[20px] bg-[#0C1217] border-[1px] border-[#253627]">
+            <div class="flex flex-col gap-5 p-5 lg:flex-row lg:items-center lg:justify-between lg:px-6 lg:py-5">
+                <div class="flex items-center gap-4 min-w-0">
+                    <div class="shrink-0 grid h-[64px] w-[64px] place-items-center rounded-[18px] border border-[#6b5a2a] bg-[#1b2418] text-[#d9bd6a] text-[24px]">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[10px] font-extrabold uppercase tracking-[.14em] text-[#c9ad5c]">Tomoshani premium darajaga olib chiqing</p>
+                        <h3 class="mt-1 text-[22px] sm:text-[26px] font-black uppercase leading-none text-white">{{ site_settings.site_name|default:"UZMOVI" }} Premium</h3>
+                        <p class="mt-1 text-[12px] text-[#8b96a5]">Kinolarni yanada qulay tomosha qiling.</p>
+                        <div class="mt-3 flex flex-wrap gap-x-3 gap-y-2">
+                            <span class="inline-flex items-center gap-2 rounded-full border border-[#253627] px-3 py-1 text-[11px] text-[#b9c3cf]">
+                                <i class="fa-solid fa-circle-check text-[13px] text-[#7BBA48]"></i>Reklamalarsiz tomosha qilish
+                            </span>
+                            <span class="inline-flex items-center gap-2 rounded-full border border-[#253627] px-3 py-1 text-[11px] text-[#b9c3cf]">
+                                <i class="fa-solid fa-circle-check text-[13px] text-[#7BBA48]"></i>Telegram orqali 1080p FULL HD yuklash
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <a href="#"
+                    class="shrink-0 inline-flex items-center justify-center gap-2 self-start lg:self-center rounded-xl bg-[#84bf43] px-6 py-3.5 text-[13px] font-extrabold uppercase text-[#0b1209] transition hover:bg-[#93cf52]">
+                    <i class="fa-solid fa-crown text-[13px]"></i>
+                    Premium olish
+                </a>
+            </div>
+        </div>
+
+        <div class="mt-6 w-full rounded-[20px] border border-[#1c2a3a] bg-[#0c1520] p-5">
+            <h3 class="text-white font-bold text-sm mb-3">Video yoki ma'lumotda xato bormi?</h3>
+            <form method="post" action="{% url 'submit_complaint' %}" class="space-y-3">
+                {% csrf_token %}
+                <input type="hidden" name="content_type" value="Kino">
+                <input type="hidden" name="content_id" value="{{ movies.id }}">
+                <input type="hidden" name="content_title" value="{{ movies.kino_nomi }}">
+                <select name="reason" class="w-full rounded-lg bg-[#152232] border border-[#243447] px-3 py-2 text-sm text-white">
+                    <option value="Video ishlamayapti">Video ishlamayapti</option>
+                    <option value="Ovoz yoki tarjima muammosi">Ovoz yoki tarjima muammosi</option>
+                    <option value="Rasm yoki ma'lumot xato">Rasm yoki ma'lumot xato</option>
+                </select>
+                <textarea name="message" rows="2" placeholder="Qo'shimcha izoh (ixtiyoriy)" class="w-full rounded-lg bg-[#152232] border border-[#243447] px-3 py-2 text-sm text-white"></textarea>
+                <button type="submit" class="px-5 py-2 rounded-full bg-[#84bf43] text-[#0b1209] font-bold text-xs">
+                    Xato haqida xabar yuborish
+                </button>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

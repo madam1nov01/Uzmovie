@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parol yangilandi — UZMOVI Admin</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, sans-serif; }
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0b0b0d;
+            color: #f5f5f7;
+            padding: 20px;
+        }
+        .card {
+            width: 100%;
+            max-width: 400px;
+            background: #15151a;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 28px 24px;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+        }
+        .title { font-size: 21px; font-weight: 800; margin-bottom: 8px; }
+        .sub { font-size: 13.5px; color: #9e9ea8; margin-bottom: 22px; line-height: 1.5; }
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 11px;
+            border-radius: 8px;
+            background: #e50914;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .btn:hover { background: #ff1b27; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1 class="title">Parol yangilandi</h1>
+        <p class="sub">Parolingiz muvaffaqiyatli o'zgartirildi. Endi yangi parol bilan admin panelga kirishingiz mumkin.</p>
+        <a href="{% url 'admin_login' %}" class="btn">Kirish sahifasiga o'tish</a>
+    </div>
+</body>
+</html>

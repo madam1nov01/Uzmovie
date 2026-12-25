@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="w-full min-h-screen bg-[#070B11] text-slate-200 px-4 py-8 pb-16">
+    <div class="max-w-[1180px] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-8">
+
+        <article class="min-w-0">
+            <a href="{% url 'index' %}" class="inline-flex items-center gap-2 mb-6 text-[13px] font-bold text-lime-400 hover:text-lime-300">
+                <i class="fa-solid fa-arrow-left"></i> Bosh sahifa
+            </a>
+
+            <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight text-white mb-6">
+                {{ reklama.reklama_tavsifi }}
+            </h1>
+
+            <div class="rounded-2xl overflow-hidden border border-[#1c2a3a] mb-6">
+                <img src="{{ reklama.reklama_rasmi.url }}" alt=""
+                    class="w-full object-cover">
+            </div>
+        </article>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <footer class="relative mt-[40px] bg-[#0b121a] text-[#b9c3cf] overflow-hidden">
+   
+
+    <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-[32px] px-[12px] lg:px-[10px] pt-[48px] pb-[48px] lg:pt-[136px] lg:pb-[110px]">
+
+        <div class="lg:w-[300px]">
+            <a href="/">
+                <img class="w-[190px] lg:w-[220px]" src="https://uzmovi.net/images/logo.png?v=1787928669" alt="Uzmovi.com">
+            </a>
+            <p class="mt-[22px] text-[12px] leading-[18px] text-[#d5dbe3] max-w-[210px]">
+                O'zbek tilidagi kino va seriallar uchun onlayn kinoteatr.
+            </p>
+        </div>
+
+        <div class="flex flex-wrap items-start justify-start lg:justify-center gap-[10px] lg:gap-[24px] lg:flex-1">
+            <a href="#" class="h-[30px] px-[11px] flex items-center bg-[#1b232d] border border-[#2a3340] rounded-[4px] text-[11px] font-bold text-[#c3cbd6] hover:bg-[#34403d] transition">Reklama</a>
+            <a href="#" class="h-[30px] px-[11px] flex items-center bg-[#1b232d] border border-[#2a3340] rounded-[4px] text-[11px] font-bold text-[#c3cbd6] hover:bg-[#34403d] transition">DMCA</a>
+            <a href="#" class="h-[30px] px-[11px] flex items-center bg-[#1b232d] border border-[#2a3340] rounded-[4px] text-[11px] font-bold text-[#c3cbd6] hover:bg-[#34403d] transition">Sayt qoidalari</a>
+            <a href="#" class="h-[30px] px-[11px] flex items-center bg-[#1b232d] border border-[#2a3340] rounded-[4px] text-[11px] font-bold text-[#c3cbd6] hover:bg-[#34403d] transition">Qayta aloqa</a>
+            <a href="#" class="h-[30px] px-[11px] flex items-center bg-[#1b232d] border border-[#2a3340] rounded-[4px] text-[11px] font-bold text-[#c3cbd6] hover:bg-[#34403d] transition">Yosh toifasi</a>
+        </div>
+
+        <div class="lg:w-[260px]">
+            <h4 class="text-white text-[11px] font-extrabold tracking-[0.3px] uppercase">Biz bilan bog'laning</h4>
+            <div class="flex items-center gap-[8px] mt-[16px]">
+                <a href="https://t.me/" target="_blank" aria-label="Telegram"
+                    class="w-[38px] h-[38px] flex items-center justify-center bg-[#131b24] border border-[#222b37] rounded-[10px] text-[#c3cbd6] text-[13px] hover:bg-[#34403d] transition"><i class="fa-brands fa-telegram"></i></a>
+                <a href="https://youtube.com/" target="_blank" aria-label="YouTube"
+                    class="w-[38px] h-[38px] flex items-center justify-center bg-[#131b24] border border-[#222b37] rounded-[10px] text-[#c3cbd6] text-[13px] hover:bg-[#34403d] transition"><i class="fa-brands fa-youtube"></i></a>
+                <a href="https://tiktok.com/" target="_blank" aria-label="TikTok"
+                    class="w-[38px] h-[38px] flex items-center justify-center bg-[#131b24] border border-[#222b37] rounded-[10px] text-[#c3cbd6] text-[13px] hover:bg-[#34403d] transition"><i class="fa-brands fa-tiktok"></i></a>
+                <a href="https://instagram.com/" target="_blank" aria-label="Instagram"
+                    class="w-[38px] h-[38px] flex items-center justify-center bg-[#131b24] border border-[#222b37] rounded-[10px] text-[#c3cbd6] text-[13px] hover:bg-[#34403d] transition"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+            <span class="inline-flex items-center justify-center mt-[14px] h-[28px] px-[10px] bg-[#101720] border border-[#222b37] rounded-[10px] text-[10px] font-bold text-[#c3cbd6]">16+</span>
+        </div>
+    </div>
+
+    <div class="border-t border-[#1c2430] bg-[#080d14] px-[12px] lg:px-[20px] py-[18px]
+                flex flex-col lg:flex-row lg:items-center lg:justify-between gap-[10px]">
+        <p class="text-[10px] text-[#8e99a8]">
+            © <b class="text-[#c3cbd6]">UZMOVi.com</b> — 2019 - 2026
+        </p>
+        <p class="text-[10px] leading-[15px] text-[#7d8795] lg:text-center lg:max-w-[830px]">
+            Права на фильмы принадлежат их авторам. Все фильмы представлены только для ознакомления.<br>
+            Администрация не несет ответственности за размещенные пользователями нелегальные материалы! Любой фильм будет удален по требованию правообладателя
+        </p>
+    </div>
+</footer>
+
+
+<script>
+    const toTopBtn = document.getElementById('toTopBtn');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+            toTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+        } else {
+            toTopBtn.classList.add('opacity-0', 'pointer-events-none');
+        }
+    });
+    toTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+</body>
+</html>

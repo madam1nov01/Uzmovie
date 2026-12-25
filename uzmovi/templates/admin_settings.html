@@ -1,0 +1,217 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Admin sozlamalari — {{ site_settings.site_name|default:"UZMOVI" }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    .settings-grid {
+        display: grid;
+        grid-template-columns: 1.35fr 1fr;
+        gap: 20px;
+        align-items: start;
+    }
+    .panel {
+        background: var(--bg-panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+    .panel-title { font-size: 17px; font-weight: 800; margin-bottom: 4px; }
+    .panel-sub { font-size: 12.5px; color: var(--text-muted); margin-bottom: 16px; }
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 12.5px; color: #c2c2cc; margin-bottom: 6px; }
+    .field input[type="text"],
+    .field input[type="number"],
+    .field input[type="url"],
+    .field input[type="email"],
+    .field input[type="password"],
+    .field input[type="color"] {
+        width: 100%;
+        padding: 9px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg-card);
+        color: var(--text-main);
+        font-size: 13.5px;
+        outline: none;
+    }
+    .field input[type="color"] { height: 40px; padding: 4px; cursor: pointer; }
+    .field input:focus { border-color: var(--accent); }
+    .checks { display: flex; flex-direction: column; gap: 9px; margin: 8px 0 16px; }
+    .check-row { display: flex; align-items: center; gap: 10px; font-size: 13px; cursor: pointer; }
+    .alert-ok {
+        background: rgba(132, 191, 67, 0.16);
+        border: 1px solid rgba(132, 191, 67, 0.45);
+        color: #bce884;
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 13px;
+        margin-bottom: 14px;
+    }
+    .alert-err {
+        background: rgba(229, 9, 20, 0.16);
+        border: 1px solid rgba(229, 9, 20, 0.45);
+        color: #ff737a;
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 13px;
+        margin-bottom: 14px;
+    }
+    .actions-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .log-list { display: flex; flex-direction: column; gap: 10px; max-height: 680px; overflow-y: auto; }
+    .log-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px; font-size: 12.5px; }
+    .log-top { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; margin-bottom: 3px; }
+    .log-meta { color: var(--text-muted); font-size: 11.5px; }
+    @media (max-width: 960px) { .settings-grid, .form-grid-2 { grid-template-columns: 1fr; } }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="settings-grid">
+    <div>
+        <form method="post" class="panel">
+            {% csrf_token %}
+            <input type="hidden" name="form_type" value="site_settings">
+            <h1 class="panel-title">Sayt va boshqaruv sozlamalari</h1>
+            <p class="panel-sub">Ko'rinish, bosh sahifa bloklari, reklama, texnik rejim va ijtimoiy tarmoqlar</p>
+
+            {% if settings_saved %}
+            <div class="alert-ok">Sayt sozlamalari saqlandi.</div>
+            {% endif %}
+
+            <div class="form-grid-2">
+                <div class="field">
+                    <label for="id_site_name">Sayt nomi</label>
+                    <input type="text" id="id_site_name" name="site_name" value="{{ site_cfg.site_name }}" required>
+                </div>
+                <div class="field">
+                    <label for="id_accent_color">Asosiy rang (Accent)</label>
+                    <input type="color" id="id_accent_color" name="accent_color" value="{{ site_cfg.accent_color }}">
+                </div>
+            </div>
+
+            <div class="form-grid-2">
+                <div class="field">
+                    <label for="id_default_ad_seconds">Standart reklama soniyasi</label>
+                    <input type="number" id="id_default_ad_seconds" name="default_ad_seconds" min="1" max="120" value="{{ site_cfg.default_ad_seconds }}">
+                </div>
+                <div class="field">
+                    <label for="id_maintenance_message">Texnik ishlar xabari</label>
+                    <input type="text" id="id_maintenance_message" name="maintenance_message" value="{{ site_cfg.maintenance_message }}">
+                </div>
+            </div>
+
+            <div class="checks">
+                <label class="check-row"><input type="checkbox" name="ads_enabled" {% if site_cfg.ads_enabled %}checked{% endif %}><span>Saytda reklamalarni ko'rsatish</span></label>
+                <label class="check-row"><input type="checkbox" name="show_stories" {% if site_cfg.show_stories %}checked{% endif %}><span>Bosh sahifada Story blokini ko'rsatish</span></label>
+                <label class="check-row"><input type="checkbox" name="show_banner" {% if site_cfg.show_banner %}checked{% endif %}><span>Bosh sahifada Banner blokini ko'rsatish</span></label>
+                <label class="check-row"><input type="checkbox" name="show_news" {% if site_cfg.show_news %}checked{% endif %}><span>Bosh sahifada Yangiliklar blokini ko'rsatish</span></label>
+                <label class="check-row"><input type="checkbox" name="maintenance_mode" {% if site_cfg.maintenance_mode %}checked{% endif %}><span>Texnik ishlar rejimi (saytni vaqtincha yopish)</span></label>
+            </div>
+
+            <div class="form-grid-2">
+                <div class="field"><label for="id_telegram_url">Telegram havola</label><input type="url" id="id_telegram_url" name="telegram_url" value="{{ site_cfg.telegram_url|default:'' }}"></div>
+                <div class="field"><label for="id_youtube_url">YouTube havola</label><input type="url" id="id_youtube_url" name="youtube_url" value="{{ site_cfg.youtube_url|default:'' }}"></div>
+                <div class="field"><label for="id_tiktok_url">TikTok havola</label><input type="url" id="id_tiktok_url" name="tiktok_url" value="{{ site_cfg.tiktok_url|default:'' }}"></div>
+                <div class="field"><label for="id_instagram_url">Instagram havola</label><input type="url" id="id_instagram_url" name="instagram_url" value="{{ site_cfg.instagram_url|default:'' }}"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Sozlamalarni saqlash</button>
+        </form>
+
+        <form method="post" class="panel">
+            {% csrf_token %}
+            <input type="hidden" name="form_type" value="update_profile">
+            <h2 class="panel-title">Admin profili</h2>
+            <p class="panel-sub">Akkaunt ({{ request.user.username }}) ma'lumotlari</p>
+
+            {% if profile_saved %}
+            <div class="alert-ok">Profil ma'lumotlari yangilandi.</div>
+            {% endif %}
+
+            <div class="form-grid-2">
+                <div class="field"><label for="id_first_name">Ism</label><input type="text" id="id_first_name" name="first_name" value="{{ request.user.first_name }}"></div>
+                <div class="field"><label for="id_last_name">Familiya</label><input type="text" id="id_last_name" name="last_name" value="{{ request.user.last_name }}"></div>
+            </div>
+            <div class="field"><label for="id_email">Email</label><input type="email" id="id_email" name="email" value="{{ request.user.email }}"></div>
+            <button type="submit" class="btn btn-primary">Profilni saqlash</button>
+        </form>
+
+        <form method="post" class="panel">
+            {% csrf_token %}
+            <input type="hidden" name="form_type" value="change_password">
+            <h2 class="panel-title">Parolni o'zgartirish</h2>
+            <p class="panel-sub">Joriy parolni tasdiqlab yangi parol o'rnating</p>
+
+            {% if password_changed %}
+            <div class="alert-ok">Parol muvaffaqiyatli o'zgartirildi.</div>
+            {% endif %}
+            {% if pwd_form.errors %}
+            <div class="alert-err">{{ pwd_form.errors }}</div>
+            {% endif %}
+
+            <div class="field"><label for="id_old_password">Joriy parol</label><input type="password" id="id_old_password" name="old_password" required></div>
+            <div class="form-grid-2">
+                <div class="field"><label for="id_new_password1">Yangi parol</label><input type="password" id="id_new_password1" name="new_password1" required></div>
+                <div class="field"><label for="id_new_password2">Yangi parol (takror)</label><input type="password" id="id_new_password2" name="new_password2" required></div>
+            </div>
+            <button type="submit" class="btn btn-primary">Parolni yangilash</button>
+        </form>
+
+        <div class="panel">
+            <h2 class="panel-title">Tizim vositalari</h2>
+            <p class="panel-sub">Keshni tozalash va ma'lumotlar zaxira nusxasini yuklab olish</p>
+            {% if cache_cleared %}
+            <div class="alert-ok">Kesh tozalandi.</div>
+            {% endif %}
+            <div class="actions-row">
+                <form method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="form_type" value="clear_cache">
+                    <button type="submit" class="btn">Keshni tozalash</button>
+                </form>
+                <a href="{% url 'admin_backup_json' %}" class="btn btn-primary">Zaxira nusxa (JSON)</a>
+                <a href="{% url 'admin_complaints' %}" class="btn">Shikoyatlar bo'limi</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2 class="panel-title">Admin harakatlar tarixi</h2>
+        <p class="panel-sub">Filtrlash va tozalash</p>
+
+        {% if logs_cleared %}
+        <div class="alert-ok">Harakatlar tarixi tozalandi.</div>
+        {% endif %}
+
+        <form method="get" class="actions-row" style="margin-bottom: 12px;">
+            <input type="text" name="log_action" value="{{ log_action_filter }}" placeholder="Amal turi bo'yicha qidirish..." style="flex:1; padding:8px 10px; border-radius:8px; border:1px solid var(--border); background:var(--bg-card); color:var(--text-main);">
+            <button type="submit" class="btn">Filtrlash</button>
+        </form>
+
+        <form method="post" style="margin-bottom: 14px;">
+            {% csrf_token %}
+            <input type="hidden" name="form_type" value="clear_logs">
+            <button type="submit" class="btn">Loglarni tozalash</button>
+        </form>
+
+        <div class="log-list">
+            {% for log in action_logs %}
+            <div class="log-item">
+                <div class="log-top">
+                    <span>{{ log.action }} · {{ log.target_model }}</span>
+                    <span>{{ log.user.username|default:"Tizim" }}</span>
+                </div>
+                <div class="log-meta">
+                    {% if log.target_name %}{{ log.target_name }} · {% endif %}{{ log.created_at|date:"Y-m-d H:i" }}
+                </div>
+            </div>
+            {% empty %}
+            <div class="log-meta">Harakatlar topilmadi.</div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

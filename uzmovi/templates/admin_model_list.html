@@ -1,0 +1,136 @@
+{% extends "admin_base.html" %}
+
+{% block title %}{{ page_title }} — UZMOVI{% endblock %}
+
+{% block extra_css %}
+<style>
+    .panel-box {
+        background: var(--bg-panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 20px;
+    }
+
+    .panel-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding-bottom: 16px;
+        margin-bottom: 16px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .panel-top h1 {
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+    .panel-top p {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin-top: 4px;
+    }
+
+    .table-wrap {
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13.5px;
+    }
+
+    th {
+        background: var(--bg-card);
+        color: var(--text-muted);
+        font-size: 12px;
+        text-transform: uppercase;
+        padding: 11px 12px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+    }
+
+    td {
+        padding: 11px 12px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: middle;
+    }
+
+    .btn-danger {
+        background: rgba(229, 9, 20, 0.16);
+        border-color: rgba(229, 9, 20, 0.45);
+        color: #ff6b72;
+    }
+
+    .btn-danger:hover {
+        background: rgba(229, 9, 20, 0.28);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="panel-box">
+    <div class="panel-top">
+        <div>
+            <h1>{{ page_title }}</h1>
+            <p>Jami: {{ items|length }} ta</p>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="/dashboard/" class="btn">← Dashboard</a>
+            <a href="/dashboard/manage/{{ model_name }}/add/" class="btn btn-primary">+ Yangi qo‘shish</a>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+        <table id="itemsTable">
+            <thead>
+                <tr>
+                    <th style="width:85px;">ID</th>
+                    <th>Nomi / Tavsifi</th>
+                    <th style="text-align:right; width:220px;">Amallar</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for obj in items %}
+                <tr>
+                    <td><strong>#{{ obj.pk }}</strong></td>
+                    <td>{{ obj }}</td>
+                    <td style="text-align:right;">
+                        <a href="/dashboard/manage/{{ model_name }}/{{ obj.pk }}/edit/" class="btn">Tahrirlash</a>
+                        <form method="post" action="/dashboard/manage/{{ model_name }}/{{ obj.pk }}/delete/" style="display:inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger" onclick="return confirm('O‘chirishni tasdiqlaysizmi?');">O‘chirish</button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3" style="color:var(--text-muted); text-align:center; padding:22px;">
+                        Hozircha yozuvlar yo‘q.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const searchEl = document.getElementById("globalFilterInput");
+    if (searchEl) {
+        searchEl.addEventListener("input", () => {
+            const q = searchEl.value.trim().toLowerCase();
+            document.querySelectorAll("#itemsTable tbody tr").forEach((row) => {
+                if (!row.querySelector("strong")) return;
+                row.style.display = !q || row.innerText.toLowerCase().includes(q) ? "" : "none";
+            });
+        });
+    }
+</script>
+{% endblock %}

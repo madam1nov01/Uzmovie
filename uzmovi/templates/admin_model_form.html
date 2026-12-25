@@ -1,0 +1,127 @@
+{% extends "admin_base.html" %}
+
+{% block title %}{{ page_title }} — UZMOVI Glass Admin{% endblock %}
+
+{% block extra_css %}
+<style>
+    .glass-form-panel {
+        background: var(--glass-card);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid var(--glass-border);
+        border-radius: 20px;
+        padding: 24px;
+        max-width: 920px;
+        box-shadow: 0 20px 48px rgba(0, 0, 0, 0.35);
+    }
+
+    .form-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding-bottom: 16px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid var(--glass-border);
+    }
+
+    .form-top h1 {
+        font-size: 19px;
+        font-weight: 800;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+        gap: 16px;
+    }
+
+    .field-item {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .field-item label {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-muted);
+    }
+
+    .field-item input[type="text"],
+    .field-item input[type="number"],
+    .field-item input[type="url"],
+    .field-item input[type="password"],
+    .field-item select,
+    .field-item textarea {
+        width: 100%;
+        padding: 10px 13px;
+        border-radius: 12px;
+        border: 1px solid var(--glass-border);
+        background: rgba(8, 12, 24, 0.72);
+        color: var(--text-main);
+        font-size: 13.5px;
+        outline: none;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field-item input[type="text"]:focus,
+    .field-item input[type="number"]:focus,
+    .field-item input[type="url"]:focus,
+    .field-item select:focus,
+    .field-item textarea:focus {
+        border-color: var(--accent-cyan);
+        box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14);
+    }
+
+    .field-error {
+        color: #fda4af;
+        font-size: 12px;
+    }
+
+    .form-footer {
+        margin-top: 22px;
+        padding-top: 16px;
+        border-top: 1px solid var(--glass-border);
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="glass-form-panel">
+    <div class="form-top">
+        <h1>{{ page_title }}</h1>
+        <a href="{% url 'admin_model_list' model_name %}" class="btn">← Ro‘yxatga qaytish</a>
+    </div>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+            <div style="margin-bottom:14px; color:#fda4af; font-size:13px;">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <div class="form-grid">
+            {% for field in form %}
+            <div class="field-item">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% for error in field.errors %}
+                    <span class="field-error">{{ error }}</span>
+                {% endfor %}
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="form-footer">
+            <button type="submit" class="btn btn-primary">Saqlash</button>
+            <a href="{% url 'admin_model_list' model_name %}" class="btn">Bekor qilish</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

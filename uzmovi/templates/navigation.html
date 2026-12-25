@@ -1,0 +1,188 @@
+<header class="w-full bg-[#0C141D]" style="position: fixed; top: 0px; z-index: 1000;">
+    <div class="flex items-center justify-between h-[64px] lg:h-[80px] px-[12px] lg:px-[8px]">
+        <a href="/home"><img class="w-[150px] sm:w-[190px] lg:w-[237px]"
+            src="https://uzmovi.net/images/optimized/76c07a6de58d01e3b066-320.webp" alt=""></a>
+
+        <nav class="hidden lg:flex items-center gap-[10px] text-[#b9c3cf]">
+            <a href="/home" class="min-w-[102px] h-[74px] px-[8px] hover:bg-[#34403d] flex items-center justify-center">
+                <span>Bosh sahifa</span>
+            </a>
+            <a href="#" class="min-w-[102px] h-[74px] px-[8px] hover:bg-[#34403d] flex items-center justify-center gap-[6px]">
+                <span>Kinolar</span><i class="fa-solid fa-caret-down"></i>
+            </a>
+            <a href="#" class="min-w-[102px] h-[74px] px-[8px] hover:bg-[#34403d] flex items-center justify-center">
+                <span>Seriallar</span>
+            </a>
+
+            <!-- JANR -->
+            <div class="nav-dd" style="position:relative;">
+                <a href="#" class="min-w-[102px] h-[74px] px-[8px] hover:bg-[#34403d] flex items-center justify-center gap-[6px]">
+                    <span>Janr</span><i class="fa-solid fa-caret-down"></i>
+                </a>
+                <div class="nav-dd-menu" style="display:none; position:absolute; left:0; top:74px; z-index:9999; background:#2a3330; min-width:200px; max-height:400px; overflow-y:auto; box-shadow:0 8px 24px rgba(0,0,0,.5);">
+                    {% for j in nav_janrlar %}
+                    <a href="{% url 'movies_by_janr' j.id %}"
+                       style="display:block; padding:10px 16px; color:#b9c3cf;"
+                       class="hover:bg-[#34403d] hover:text-white">{{ j.janri }}</a>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- YIL -->
+            <div class="nav-dd" style="position:relative;">
+                <a href="#" class="min-w-[60px] h-[74px] px-[8px] hover:bg-[#34403d] flex items-center justify-center gap-[6px]">
+                    <span>Yil</span><i class="fa-solid fa-caret-down"></i>
+                </a>
+                <div class="nav-dd-menu" style="display:none; position:absolute; left:0; top:74px; z-index:9999; background:#2a3330; min-width:120px; max-height:400px; overflow-y:auto; box-shadow:0 8px 24px rgba(0,0,0,.5);">
+                    {% for y in nav_yillar %}
+                    <a href="{% url 'movies_by_yil' y.id %}"
+                       style="display:block; padding:10px 16px; color:#b9c3cf;"
+                       class="hover:bg-[#34403d] hover:text-white">{{ y.yil }}</a>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- MAMLAKAT -->
+            <div class="nav-dd" style="position:relative;">
+                <a href="#" class="min-w-[102px] h-[74px] px-[8px] hover:bg-[#34403d] flex items-center justify-center gap-[6px]">
+                    <span>Mamlakat</span><i class="fa-solid fa-caret-down"></i>
+                </a>
+                <div class="nav-dd-menu" style="display:none; position:absolute; left:0; top:74px; z-index:9999; background:#2a3330; min-width:200px; max-height:400px; overflow-y:auto; box-shadow:0 8px 24px rgba(0,0,0,.5);">
+                    {% for m in nav_mamlakatlar %}
+                    <a href="{% url 'movies_by_mamlakat' m.id %}"
+                       style="display:block; padding:10px 16px; color:#b9c3cf;"
+                       class="hover:bg-[#34403d] hover:text-white">{{ m.mamlakat }}</a>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <a href="#" class="h-[74px] px-[8px] hover:bg-[#34403d] flex items-center justify-center">
+                <span>Kino yangiliklar</span>
+            </a>
+        </nav>
+
+        <button id="menuBtn" type="button" aria-label="Menyu"
+            class="lg:hidden w-[44px] h-[40px] flex items-center justify-center rounded-[10px] bg-[#131c27] border border-[#1c2430] text-[#b9c3cf] text-[18px]">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </div>
+
+    <nav id="mobileMenu"
+        class="hidden lg:hidden flex-col bg-[#0C141D] border-t border-[#1c2430] text-[#b9c3cf] text-[15px]">
+        <a href="/home" class="px-[16px] py-[14px] hover:bg-[#34403d] border-b border-[#131c27]">Bosh sahifa</a>
+        <a href="#" class="px-[16px] py-[14px] hover:bg-[#34403d] border-b border-[#131c27] flex items-center justify-between">Kinolar <i class="fa-solid fa-caret-down"></i></a>
+        <a href="#" class="px-[16px] py-[14px] hover:bg-[#34403d] border-b border-[#131c27]">Seriallar</a>
+        <a href="#" class="px-[16px] py-[14px] hover:bg-[#34403d] border-b border-[#131c27] flex items-center justify-between">Janr <i class="fa-solid fa-caret-down"></i></a>
+        <a href="#" class="px-[16px] py-[14px] hover:bg-[#34403d] border-b border-[#131c27] flex items-center justify-between">Yil <i class="fa-solid fa-caret-down"></i></a>
+        <a href="#" class="px-[16px] py-[14px] hover:bg-[#34403d] border-b border-[#131c27] flex items-center justify-between">Mamlakat <i class="fa-solid fa-caret-down"></i></a>
+        <a href="#" class="px-[16px] py-[14px] hover:bg-[#34403d]">Kino yangiliklar</a>
+    </nav>
+</header>
+
+<div class="flex items-center justify-center lg:justify-between bg-[#070B11] px-[12px] lg:px-[48px]">
+    <div class="hidden lg:block"></div>
+    <div
+        class="flex items-center justify-center gap-[10px] px-[14px] h-[53px] border border-[#13161c] rounded-[50px] mt-[20px] text-[#b9c3cf] text-[12px] bg-[#101419] max-w-full overflow-x-auto no-scrollbar whitespace-nowrap">
+        <div class="px-[12px] h-[28px] bg-[#84bf43] rounded-[50px] flex items-center justify-center text-white">
+            <span>Tasadifiy</span>
+        </div>
+        <div><span>Yangi</span></div>
+        <div><span>💗 Ko'p like olgan</span></div>
+    </div>
+</div>
+
+<div class="bg-[#070B11] text-white pt-[20px] px-[12px]">
+    <div class="flex items-start gap-[16px] sm:gap-[20px] overflow-x-auto no-scrollbar md:justify-center">
+        {% for story in story %}
+        <div class="flex flex-col items-center shrink-0 w-[72px]">
+            <img class="rounded-full w-[60px] h-[60px] sm:w-[67px] sm:h-[67px] object-cover"
+                src="{{ story.img.url }}" alt="">
+            <span class="text-[#b9c3cf] text-[12px] mt-[5px] w-full text-center truncate">{{ story.story_nom }}</span>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="w-full bg-[#070B11] border-t border-b border-[#0f1620] mt-[20px] px-[12px] py-[14px] lg:px-[48px] lg:py-0 lg:h-[80px]
+            flex flex-col lg:flex-row lg:items-center lg:justify-between gap-[14px]">
+
+    <div class="flex flex-wrap items-center justify-between lg:justify-start gap-[8px]">
+
+        <button id="toolsBtn" type="button" aria-label="Ko'proq"
+            class="lg:hidden w-[40px] h-[36px] flex items-center justify-center bg-[#0d131b] border border-[#1c2430] rounded-[10px] text-[#b9c3cf] text-[13px]">
+            <i id="toolsIcon" class="fa-solid fa-angles-down"></i>
+        </button>
+
+        <div class="flex items-center gap-[8px] lg:order-first">
+            {% if request.user.is_authenticated %}
+                    <span class="h-[36px] px-[12px] flex items-center justify-center bg-[#0d131b] border border-[#1c2430] rounded-[10px] text-[#b9c3cf] text-[13px]">
+                    {{ request.user.username }}
+                </span>
+            {% else %}
+                <a href="#"
+                    class="h-[36px] px-[12px] flex items-center justify-center gap-[6px] bg-[#0d131b] border border-[#1c2430] rounded-[10px] text-[#b9c3cf] text-[13px] hover:bg-[#34403d] whitespace-nowrap">
+                    <i class="fa-solid fa-user text-[11px]"></i><span>Kirish</span>
+                </a>
+                <a href="{% url 'register' %}"
+                    class="h-[36px] px-[12px] flex items-center justify-center gap-[6px] bg-[#0d131b] border border-[#1c2430] rounded-[10px] text-[#b9c3cf] text-[13px] hover:bg-[#34403d] whitespace-nowrap">
+                    <span>Ro'yxatdan o'tish</span>
+                </a>
+            {% endif %}
+        </div>
+
+        <div id="toolsRow"
+            class="hidden lg:flex w-full lg:w-auto items-center gap-[8px] lg:ml-[10px] order-last lg:order-none">
+            <a href="#"
+                class="w-[36px] h-[36px] flex items-center justify-center bg-[#0d131b] border border-[#1c2430] rounded-[10px] text-[#b9c3cf] text-[12px] hover:bg-[#34403d]"><i
+                    class="fa-solid fa-fire"></i></a>
+            <a href="#"
+                class="w-[36px] h-[36px] flex items-center justify-center bg-[#0d131b] border border-[#1c2430] rounded-[10px] text-[#b9c3cf] text-[12px] hover:bg-[#34403d]"><i
+                    class="fa-solid fa-film"></i></a>
+            <a href="#"
+                class="w-[36px] h-[36px] flex items-center justify-center bg-[#0d131b] border border-[#1c2430] rounded-[10px] text-[#b9c3cf] text-[12px] hover:bg-[#34403d]"><i
+                    class="fa-regular fa-envelope"></i></a>
+            <a href="#"
+                class="w-[36px] h-[36px] flex items-center justify-center bg-[#0d131b] border border-[#1c2430] rounded-[10px] text-[#b9c3cf] text-[12px] hover:bg-[#34403d]"><i
+                    class="fa-solid fa-circle-exclamation"></i></a>
+            <a href="#"
+                class="w-[36px] h-[36px] flex items-center justify-center bg-[#0d131b] border border-[#1c2430] rounded-[10px] text-[#b9c3cf] text-[12px] hover:bg-[#34403d]"><i
+                    class="fa-solid fa-table-cells-large"></i></a>
+            <a href="#"
+                class="w-[36px] h-[36px] flex items-center justify-center bg-[#0d131b] border border-[#1c2430] rounded-[10px] text-[#b9c3cf] text-[12px] hover:bg-[#34403d]"><i
+                    class="fa-solid fa-wand-magic-sparkles"></i></a>
+        </div>
+    </div>
+
+    <form
+        class="w-full lg:w-[557px] h-[46px] lg:h-[50px] px-[16px] flex items-center justify-between bg-[#131a23] border border-[#222b37] rounded-[14px]">
+        <input
+            class="w-full h-full bg-transparent outline-none text-[#b9c3cf] text-[13px] italic placeholder:text-[#6b7686]"
+            type="text" placeholder="Qidirish...">
+        <button type="submit" aria-label="Qidirish"><i
+                class="fa-solid fa-magnifying-glass text-[#b9c3cf] text-[14px]"></i></button>
+    </form>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    // Kursor kelganda ochiladi, ketganda yopiladi
+    document.querySelectorAll('.nav-dd').forEach(function (dd) {
+        var menu = dd.querySelector('.nav-dd-menu');
+        var btn = dd.querySelector('a');
+        var timer = null;
+
+        dd.addEventListener('mouseenter', function () {
+            clearTimeout(timer);
+            document.querySelectorAll('.nav-dd-menu').forEach(function (m) { m.style.display = 'none'; });
+            menu.style.display = 'block';
+        });
+
+        dd.addEventListener('mouseleave', function () {
+            timer = setTimeout(function () { menu.style.display = 'none'; }, 150);
+        });
+
+        // Tugma bosilganda sahifa tepaga sakramasin
+        btn.addEventListener('click', function (e) { e.preventDefault(); });
+    });
+});
+</script>

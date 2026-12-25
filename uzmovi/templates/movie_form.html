@@ -1,0 +1,378 @@
+{% extends "admin_base.html" %}
+
+{% block title %}{{ page_title }} — UZMOVI Admin{% endblock %}
+
+{% block extra_css %}
+<style>
+    .form-panel {
+        background: var(--bg-panel);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 22px;
+        max-width: 860px;
+    }
+
+    .form-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 16px;
+    }
+
+    .field-box {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .field-box.full {
+        grid-column: 1 / -1;
+    }
+
+    .field-box label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-muted);
+    }
+
+    .field-box input,
+    .field-box select,
+    .field-box textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--bg-card);
+        color: var(--text-main);
+        font-size: 13.5px;
+        outline: none;
+    }
+
+    .field-box input:focus,
+    .field-box select:focus,
+    .field-box textarea:focus {
+        border-color: var(--accent);
+    }
+
+    .quick-plus-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 6px;
+        border: 1px solid rgba(229, 9, 20, 0.55);
+        background: rgba(229, 9, 20, 0.16);
+        color: #ff5b64;
+        font-size: 14px;
+        font-weight: 800;
+        line-height: 1;
+        cursor: pointer;
+        transition: 0.15s ease;
+    }
+
+    .quick-plus-btn:hover {
+        background: var(--accent);
+        color: #ffffff;
+        border-color: transparent;
+    }
+
+    .form-actions {
+        margin-top: 20px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .err {
+        color: var(--danger);
+        font-size: 12px;
+    }
+
+    /* Quick Add Modal */
+    .quick-modal-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: rgba(0, 0, 0, 0.72);
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+    }
+
+    .quick-modal-backdrop.is-open {
+        display: flex;
+    }
+
+    .quick-modal-card {
+        width: min(410px, 100%);
+        background: var(--bg-panel);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .quick-modal-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+    }
+
+    .quick-modal-head h3 {
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .quick-modal-close {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        font-size: 22px;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    .quick-modal-close:hover {
+        color: var(--text-main);
+    }
+
+    .quick-modal-input {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--bg-card);
+        color: var(--text-main);
+        font-size: 13.5px;
+        outline: none;
+        margin-bottom: 10px;
+    }
+
+    .quick-modal-input:focus {
+        border-color: var(--accent);
+    }
+
+    .quick-modal-err {
+        display: none;
+        color: #ff5b64;
+        font-size: 12.5px;
+        margin-bottom: 12px;
+    }
+
+    .quick-modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="form-panel tilt-card">
+    <div class="form-head">
+        <h1>{{ page_title }}</h1>
+        <a href="/dashboard/" class="btn">← Dashboardga qaytish</a>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" id="movieMainForm">
+        {% csrf_token %}
+        <div class="form-grid">
+            {% for field in form %}
+            <div class="field-box {% if field.name == 'kino_haqida_qisqacha' or field.name == 'rejisyorlar' or field.name == 'aktyorlar' %}full{% endif %}">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% for error in field.errors %}
+                    <span class="err">{{ error }}</span>
+                {% endfor %}
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">{{ submit_label }}</button>
+            <a href="/dashboard/" class="btn">Bekor qilish</a>
+        </div>
+    </form>
+</div>
+
+<!-- Tezkor qo'shish modal oynasi -->
+<div class="quick-modal-backdrop" id="quickAddModal" role="dialog" aria-modal="true" aria-labelledby="quickAddTitle">
+    <div class="quick-modal-card">
+        <div class="quick-modal-head">
+            <h3 id="quickAddTitle">Yangi qo‘shish</h3>
+            <button type="button" class="quick-modal-close" id="quickAddClose" aria-label="Yopish">×</button>
+        </div>
+
+        <input
+            type="text"
+            id="quickAddInput"
+            class="quick-modal-input"
+            placeholder="Yangi qiymatni kiriting..."
+        >
+        <p class="quick-modal-err" id="quickAddError"></p>
+
+        <div class="quick-modal-actions">
+            <button type="button" class="btn" id="quickAddCancel">Bekor qilish</button>
+            <button type="button" class="btn btn-primary" id="quickAddSave">Qo‘shish</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    const fieldMap = {
+        "id_janri": { model: "janri", label: "Janr" },
+        "id_yil": { model: "yili", label: "Yil" },
+        "id_yili": { model: "yili", label: "Yil" },
+        "id_mamlakat": { model: "mamlakati", label: "Mamlakat" },
+        "id_mamlakati": { model: "mamlakati", label: "Mamlakat" },
+        "id_categoriya": { model: "categoriya", label: "Kino categoriyasi" },
+        "id_davomiyligi": { model: "davomiyligi", label: "Davomiyligi" },
+        "id_yosh_chegarasi": { model: "yosh_chegarasi", label: "Yosh chegarasi" },
+        "id_rejisyor": { model: "rejisyor", label: "Rejisyor" },
+        "id_rejisyorlar": { model: "rejisyor", label: "Rejisyor" },
+        "id_aktyor": { model: "aktyor", label: "Aktyor" },
+        "id_aktyorlar": { model: "aktyor", label: "Aktyor" }
+    };
+
+    const modal = document.getElementById("quickAddModal");
+    const titleEl = document.getElementById("quickAddTitle");
+    const inputEl = document.getElementById("quickAddInput");
+    const errorEl = document.getElementById("quickAddError");
+    const saveBtn = document.getElementById("quickAddSave");
+    const closeBtn = document.getElementById("quickAddClose");
+    const cancelBtn = document.getElementById("quickAddCancel");
+
+    let activeFieldEl = null;
+    let activeModel = null;
+
+    function getCsrfToken() {
+        const tokenInput = document.querySelector('#movieMainForm input[name="csrfmiddlewaretoken"]');
+        return tokenInput ? tokenInput.value : "";
+    }
+
+    function openModal(fieldEl, modelName, labelText) {
+        activeFieldEl = fieldEl;
+        activeModel = modelName;
+        titleEl.textContent = "Yangi " + labelText + " qo‘shish";
+        inputEl.value = "";
+        errorEl.style.display = "none";
+        errorEl.textContent = "";
+        modal.classList.add("is-open");
+        setTimeout(() => inputEl.focus(), 40);
+    }
+
+    function closeModal() {
+        modal.classList.remove("is-open");
+        activeFieldEl = null;
+        activeModel = null;
+    }
+
+    Object.keys(fieldMap).forEach((fieldId) => {
+        const fieldEl = document.getElementById(fieldId);
+        if (!fieldEl) return;
+
+        const info = fieldMap[fieldId];
+        const label = document.querySelector(`label[for="${fieldId}"]`);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quick-plus-btn";
+        btn.textContent = "+";
+        btn.title = "Yangi " + info.label + " qo‘shish";
+
+        btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            openModal(fieldEl, info.model, info.label);
+        });
+
+        if (label) {
+            label.appendChild(btn);
+        } else {
+            fieldEl.parentNode.insertBefore(btn, fieldEl);
+        }
+    });
+
+    closeBtn.addEventListener("click", closeModal);
+    cancelBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+    });
+
+    async function handleQuickSave() {
+        const val = inputEl.value.trim();
+        if (!val) {
+            errorEl.textContent = "Iltimos, qiymat kiriting.";
+            errorEl.style.display = "block";
+            return;
+        }
+
+        saveBtn.disabled = true;
+        saveBtn.textContent = "Saqlanmoqda...";
+        errorEl.style.display = "none";
+
+        try {
+            const formData = new FormData();
+            formData.append("value", val);
+
+            const response = await fetch(`/dashboard/quick-add/${activeModel}/`, {
+                method: "POST",
+                headers: { "X-CSRFToken": getCsrfToken() },
+                body: formData
+            });
+
+            const data = await response.json();
+            if (!response.ok || !data.ok) {
+                errorEl.textContent = data.error || "Saqlashda xatolik yuz berdi.";
+                errorEl.style.display = "block";
+                return;
+            }
+
+            if (activeFieldEl.tagName === "SELECT") {
+                const option = new Option(data.text, data.id, true, true);
+                activeFieldEl.add(option);
+                activeFieldEl.dispatchEvent(new Event("change", { bubbles: true }));
+            } else {
+                const current = activeFieldEl.value.trim();
+                activeFieldEl.value = current ? `${current}, ${data.text}` : data.text;
+                activeFieldEl.dispatchEvent(new Event("input", { bubbles: true }));
+            }
+
+            closeModal();
+        } catch (err) {
+            errorEl.textContent = "Server bilan aloqa uzildi.";
+            errorEl.style.display = "block";
+        } finally {
+            saveBtn.disabled = false;
+            saveBtn.textContent = "Qo‘shish";
+        }
+    }
+
+    saveBtn.addEventListener("click", handleQuickSave);
+    inputEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            handleQuickSave();
+        } else if (e.key === "Escape") {
+            closeModal();
+        }
+    });
+})();
+</script>
+{% endblock %}
